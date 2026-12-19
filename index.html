@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomás Silva — Portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio for a computer engineering student. Visitors browse projects as cards and filter them by type: web, games, systems and networks, algorithms and mobile. Light cream page with dark green accents and small drawn illustrations for each project. Also called a personal website, dev portfolio or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f4ee;--bg2:#ffffff;--line:#e2ddd0;--ink:#1b2a22;--mute:#55645b;--rose:#1f6f4a;--dusk:#c9a96e;--on:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-weight:300;font-size:clamp(32px,5vw,52px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font:600 18px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--rose)}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--bg2)}
+@media(max-width:560px){nav a.opt{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top">tomás<b>.</b></a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a class="opt" href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(40px,7vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hi{color:var(--rose);font-weight:500;margin:0 0 14px}
+.hero h1{font-weight:300;font-size:clamp(48px,8vw,96px);letter-spacing:-.02em}
+.hero p.lead{color:var(--mute);font-size:18px;max-width:34em;margin:22px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
+.btn.main{background:var(--rose);color:var(--on);border-color:var(--rose)}
+.btn:hover{border-color:var(--rose)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;transform:rotate(-3deg)}
+.mosaic div{aspect-ratio:1;border-radius:16px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;padding:14%}
+.mosaic div:nth-child(2n){transform:translateY(18px)}
+.mosaic div:nth-child(1){background:var(--rose)}
+.mosaic div:nth-child(5){background:var(--dusk)}
+.mosaic svg{width:100%;height:auto}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="hi">Hi, I'm</p>
+    <h1>Tomás Silva</h1>
+    <p class="lead">Computer engineering student at FEUP (L.EIC). I build things across the stack — web apps, low-level C, networks, algorithms — and I'm looking for a curricular internship.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my projects</a>
+      <a class="btn" href="https://github.com/tomi-LA">GitHub</a>
+    </div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+</div></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:hover{border-color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--dusk)}
+.art{height:170px;display:grid;place-items:center;padding:24px}
+.art svg{height:100%;width:auto;max-width:100%}
+.art.shot{padding:0;background:#0a72e8}
+.art.shot img{width:100%;height:100%;object-fit:cover;object-position:center 75%;display:block}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-weight:600;font-size:22px}
+.when{font-size:13px;color:var(--mute);white-space:nowrap}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.mine{font-size:14px;color:var(--ink)}
+.mine b{color:var(--rose);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.card a.link{font-size:14px;font-weight:600;color:var(--rose);text-decoration:none}
+.card a.link:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--dusk);margin-top:22px}
+</style>
+<section id="projects"><div class="wrap">
+  <div class="top">
+    <h2>Projects</h2>
+    <div class="tabs" role="tablist" aria-label="Filter projects" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Team projects link to the shared repository.</p>
+</div></section>
+
+<style>
+#stack{background:var(--bg2);border-block:1px solid var(--line)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:36px}
+.groups h3{font-size:15px;font-weight:600;color:var(--rose);margin-bottom:12px;font-family:Inter,sans-serif}
+.groups ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.groups li{padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+</style>
+<section id="stack"><div class="wrap">
+  <h2>Stack</h2>
+  <div class="groups" id="groups"></div>
+</div></section>
+
+<style>
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+#contact p{color:var(--mute);font-size:18px;max-width:30em;margin:18px 0 0}
+.links{display:flex;flex-direction:column;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 22px;border-radius:16px;border:1px solid var(--line);text-decoration:none;font-weight:600;background:var(--bg2)}
+.links a:hover{border-color:var(--rose)}
+.links small{color:var(--mute);font-weight:400}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{text-decoration:none}
+</style>
+<section id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk</h2>
+    <p>Open to a curricular internship and to interesting projects. The fastest way to reach me is by email.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:tomasaribeiro.silva@gmail.com">Email <small>tomasaribeiro.silva@gmail.com</small></a>
+    <a href="https://github.com/tomi-LA">GitHub <small>tomi-LA</small></a>
+    <a href="https://www.linkedin.com/in/tomas-silva-">LinkedIn <small>Tomás Silva</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Tomás Silva</span>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+
+<script>
+{
+const R='#1f6f4a',D='#c9a96e',W='#ffffff',K='#1b2a22';
+let art;
+const mk=()=>({
+web:`<svg viewBox="0 0 120 90"><rect x="4" y="6" width="112" height="78" rx="8" fill="${K}" stroke="${D}" stroke-width="2"/><circle cx="16" cy="17" r="3" fill="${R}"/><circle cx="26" cy="17" r="3" fill="${D}"/><circle cx="36" cy="17" r="3" fill="${D}"/><rect x="14" y="32" width="62" height="8" rx="4" fill="${W}"/><rect x="80" y="32" width="26" height="8" rx="4" fill="${R}"/><rect x="14" y="48" width="92" height="6" rx="3" fill="${D}"/><rect x="14" y="60" width="78" height="6" rx="3" fill="${D}"/><rect x="14" y="72" width="54" height="6" rx="3" fill="${D}" opacity=".6"/></svg>`,
+game:`<svg viewBox="0 0 120 90" shape-rendering="crispEdges"><rect x="0" y="70" width="120" height="20" fill="${D}"/><rect x="74" y="52" width="10" height="18" fill="${R}"/><rect x="100" y="58" width="10" height="12" fill="${R}"/><rect x="24" y="30" width="16" height="16" fill="${W}"/><rect x="34" y="34" width="4" height="4" fill="${K}"/><rect x="20" y="46" width="20" height="14" fill="${W}"/><rect x="18" y="60" width="8" height="10" fill="${W}"/><rect x="34" y="60" width="8" height="6" fill="${W}"/><rect x="6" y="48" width="10" height="3" fill="${R}"/><rect x="2" y="54" width="12" height="3" fill="${R}" opacity=".6"/></svg>`,
+serial:`<svg viewBox="0 0 120 90"><rect x="4" y="22" width="40" height="34" rx="5" fill="${K}" stroke="${D}" stroke-width="2"/><rect x="76" y="22" width="40" height="34" rx="5" fill="${K}" stroke="${D}" stroke-width="2"/><path d="M24 56v16h72V56" fill="none" stroke="${R}" stroke-width="3"/><rect x="12" y="32" width="18" height="4" fill="${W}"/><rect x="12" y="40" width="24" height="4" fill="${D}"/><rect x="84" y="32" width="18" height="4" fill="${W}"/><rect x="84" y="40" width="24" height="4" fill="${D}"/><rect x="46" y="66" width="8" height="12" fill="${W}"/><rect x="58" y="66" width="8" height="12" fill="${R}"/><rect x="70" y="66" width="8" height="12" fill="${W}"/></svg>`,
+ftp:`<svg viewBox="0 0 120 90"><path d="M10 30h30l6 8h64v42H10z" fill="${D}"/><rect x="10" y="40" width="100" height="40" rx="3" fill="${K}" stroke="${D}" stroke-width="2"/><path d="M60 8v38" stroke="${R}" stroke-width="5" stroke-linecap="round"/><path d="M46 34l14 14 14-14" fill="none" stroke="${R}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="62" width="72" height="6" rx="3" fill="${W}"/></svg>`,
+algo:`<svg viewBox="0 0 120 90"><g stroke="${D}" stroke-width="2.5"><line x1="22" y1="22" x2="62" y2="16"/><line x1="62" y1="16" x2="98" y2="34"/><line x1="22" y1="22" x2="38" y2="66"/><line x1="38" y1="66" x2="80" y2="72"/><line x1="80" y1="72" x2="98" y2="34"/><line x1="62" y1="16" x2="38" y2="66"/><line x1="62" y1="16" x2="80" y2="72"/></g><circle cx="22" cy="22" r="10" fill="${R}"/><circle cx="62" cy="16" r="10" fill="${W}"/><circle cx="98" cy="34" r="10" fill="${R}"/><circle cx="38" cy="66" r="10" fill="${D}" stroke="${W}" stroke-width="2"/><circle cx="80" cy="72" r="10" fill="${R}"/></svg>`,
+mobile:`<svg viewBox="0 0 120 90"><rect x="40" y="4" width="40" height="82" rx="8" fill="${K}" stroke="${D}" stroke-width="2.5"/><rect x="54" y="9" width="12" height="3" rx="1.5" fill="${D}"/><circle cx="60" cy="38" r="13" fill="none" stroke="${D}" stroke-width="4"/><path d="M60 25a13 13 0 0 1 12 18" fill="none" stroke="${R}" stroke-width="4" stroke-linecap="round"/><rect x="47" y="60" width="26" height="5" rx="2.5" fill="${W}"/><rect x="47" y="70" width="18" height="5" rx="2.5" fill="${D}"/></svg>`
+});
+
+const projects=[
+ {t:'SUPER BOOTLEG',cat:'game',art:'game',img:'img/sb_gameplay.jpg',alt:'SUPER BOOTLEG gameplay: a green character runs on grass towards brown crates',when:'2nd year',best:1,
+  d:'Side-scrolling endless runner in C that runs on MINIX 3. Interrupt-driven game loop on custom drivers for the timer, keyboard, mouse, VBE graphics and RTC, with double-buffered rendering at 1280×1024, procedural obstacles and difficulty levels.',
+  tags:['C','MINIX 3','Device drivers'],link:'https://github.com/tomi-LA/super-bootleg-endless-runner'},
+ {t:'LA-Fit',cat:'web',art:'web',img:'img/lafit_admin.jpg',pos:'center top',alt:'LA-Fit admin dashboard with member, trainer, class and equipment stats',when:'2nd year',best:1,
+  d:'Gym management web app with three roles: members book classes and check equipment, trainers manage schedules and rosters, admins run accounts, classes and equipment. Membership plans, issue reports and workout tracking. No framework.',
+  tags:['PHP','SQLite','JavaScript'],link:'https://github.com/FEUP-LTW-2026/LA-Fit'},
+ {t:'ClinicGO',cat:'mobile',art:'mobile',img:'img/clinicgo.jpg',pos:'left top',alt:'ClinicGO screens: missed-dose alert, medication stock, family sharing code and camera scan',when:'2nd year',best:1,
+  d:'Mobile health companion that brings medication reminders, exam results and clinical history into one app. Built in a team for the software engineering course.',
+  tags:['Flutter','Dart','Supabase'],link:'https://github.com/LEIC-ES-2025-26-2LEIC07/T2'},
+ {t:'Slither.io',cat:'game',art:'game',when:'2nd year',
+  d:'Terminal-based Slither.io in Java with MVC architecture and design patterns: real-time snake movement, two-player mode, enemy AI and JUnit tests.',
+  tags:['Java','MVC','JUnit'],link:'https://github.com/guizas-LA/Slither.io'},
+ {t:'Serial link protocol',cat:'sys',art:'serial',when:'3rd year · 2026',best:1,
+  d:'HDLC-style data link protocol for file transfer over an RS-232 serial port: framing with byte stuffing, BCC error checking and Stop-and-Wait ARQ with timeouts and retransmission.',
+  tags:['C','Linux','RS-232'],link:'https://github.com/guizas-LA/Serial-data-link-protocol'},
+ {t:'FTP download client',cat:'sys',art:'ftp',when:'3rd year · 2026',
+  d:'Command-line client that downloads files over FTP using sockets, together with setting up and configuring a small computer network in the lab.',
+  tags:['C','Sockets','Networking'],link:'https://github.com/guizas-LA/lab2-rc'},
+ {t:'Register allocation',cat:'algo',art:'algo',when:'2nd year',
+  d:'Compiler tool that assigns physical registers to variables from their live ranges, using graph colouring techniques.',
+  tags:['C++','Graphs','Algorithms'],link:'https://github.com/guizas-LA/Compiler-Register-Allocation'},
+ {t:'Logic calculator',cat:'func',art:'algo',when:'3rd year · 2026',
+  d:'Propositional logic calculator in Haskell: parses formulas and classifies them as tautology, contradiction or contingent.',
+  tags:['Haskell','Parsing'],link:'https://github.com/tomi-LA/Calculator---haskell'}
+];
+
+const cats=[['best','Best'],['all','All'],['web','Web'],['game','Games'],['sys','Systems & networks'],['algo','Algorithms'],['func','Functional'],['mobile','Mobile']];
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
+let cur='best';
+try{cur=localStorage.getItem('tab')||'best'}catch(e){}
+
+function render(){
+  tabs.innerHTML=cats.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${k===cur}" data-k="${k}">${l}</button>`).join('');
+  const list=projects.filter(p=>cur==='all'||(cur==='best'?p.best:p.cat===cur));
+  grid.innerHTML=list.map(p=>`<article class="card">
+    ${p.img?`<div class="art shot"><img src="${p.img}" alt="${p.alt}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}></div>`:`<div class="art" style="background:${p.cat==='web'||p.cat==='algo'||p.cat==='func'?R:p.cat==='game'?D:K}">${art[p.art]}</div>`}
+    <div class="body">
+      <div class="row"><h3>${p.t}</h3><span class="when">${p.when}</span></div>
+      <p>${p.d}</p>
+      ${p.mine?`<p class="mine"><b>My part:</b> ${p.mine}</p>`:''}
+      <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      ${p.link?`<a class="link" href="${p.link}">View code →</a>`:`<span class="when">Code private for now</span>`}
+    </div></article>`).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('tab',cur)}catch(e){}render();document.getElementById('tab-'+cur).focus()});
+art=mk();
+render();
+document.getElementById('mosaic').innerHTML=['web','game','serial','algo','mobile','ftp'].map(k=>`<div>${art[k]}</div>`).join('');
+
+const stack=[['Languages',['C','C++','Java','Python','PHP','JavaScript','SQL','Haskell','Dart']],['Web & mobile',['HTML','CSS','Flutter','Supabase','SQLite']],['Systems',['Linux','MINIX 3','Sockets','RS-232']],['Tools',['Git','GitLab','GitHub','VS Code','JUnit','VirtualBox']]];
+document.getElementById('groups').innerHTML=stack.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+addEventListener('claude:export',e=>e.detail.setRows('#grid',projects.map(p=>({Project:p.t,Type:p.cat,When:p.when,Description:p.d,'My part':p.mine||'',Tech:p.tags.join(', '),Link:p.link||'private'}))));
+}
+</script>
+</body>
+</html>
