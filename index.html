@@ -34,7 +34,7 @@ nav a:hover{color:var(--ink);background:var(--bg2)}
 @media(max-width:560px){nav a.opt{display:none}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#top">tomás<b>.</b></a>
+  <a class="logo" href="#top">Tomás<b>.</b></a>
   <nav aria-label="Sections">
     <a href="#projects">Projects</a>
     <a class="opt" href="#stack">Stack</a>
@@ -210,7 +210,7 @@ function render(){
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('tab',cur)}catch(e){}render();document.getElementById('tab-'+cur).focus()});
 art=mk();
 render();
-document.getElementById('mosaic').innerHTML=['web','game','serial','algo','mobile','ftp'].map(k=>`<div>${art[k]}</div>`).join('');
+document.getElementById('mosaic').innerHTML=['web','mobile','serial','algo','game','ftp'].map(k=>`<div>${art[k]}</div>`).join('');
 
 const stack=[['Languages',['C','C++','Java','Python','PHP','JavaScript','SQL','Haskell','Dart']],['Web & mobile',['HTML','CSS','Flutter','Supabase','SQLite']],['Systems',['Linux','MINIX 3','Sockets','RS-232']],['Tools',['Git','GitLab','GitHub','VS Code','JUnit','VirtualBox']]];
 document.getElementById('groups').innerHTML=stack.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
